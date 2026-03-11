@@ -1,0 +1,43 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./app/**/*.{js,jsx,ts,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {
+      colors: {
+        "app-bg": "#fbf7ef",
+        "app-surface": "#fffdf8",
+        "app-surface-alt": "#f5efe4",
+        "app-peach": "#ffd9c7",
+        "app-peach-deep": "#ffb08c",
+        "app-olive": "#6e8b64",
+        "app-olive-soft": "#dce7d4",
+        "app-sand": "#f1e2ca",
+        "app-gold": "#efc66d",
+        "app-coral": "#eb8e7d",
+        "app-mint": "#b8dcc4",
+        "app-sky": "#c7dbf6",
+        "app-plum": "#d8c6ea",
+        "app-ink": "#312b28",
+        "app-ink-soft": "#6e6661",
+        "app-line": "#ebe1d2",
+        "app-white": "#ffffff",
+        "ui-bg": "#07090c",
+        "ui-surface": "#171b22",
+        "ui-surface-soft": "#1f232b",
+        "ui-line": "#394048",
+        "ui-muted": "#7f848d",
+        "ui-text": "#f4f7f2",
+        "ui-heading": "#c8d7c7",
+        "ui-green": "#1fd87a",
+        "ui-green-soft": "#36d48b",
+        "ui-blue": "#0e3b92",
+        "ui-gold": "#756005",
+      },
+    },
+  },
+  plugins: [],
+};
