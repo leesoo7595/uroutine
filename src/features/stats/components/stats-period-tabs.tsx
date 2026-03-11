@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "@/tw";
 
 import { StatsPeriod, statsPeriods } from "@/features/stats/model/stats-dummy-data";
+import { useAppTheme } from "@/shared/theme/app-theme";
 
 export function StatsPeriodTabs({
   period,
@@ -9,8 +10,13 @@ export function StatsPeriodTabs({
   period: StatsPeriod;
   onChange: (period: StatsPeriod) => void;
 }) {
+  const theme = useAppTheme();
+
   return (
-    <View className="border-b border-[#2a2e35] bg-[#171a20] px-6 pb-0 pt-1">
+    <View
+      className="border-b px-6 pb-0 pt-1"
+      style={{ borderColor: theme.border, backgroundColor: theme.headerSurface }}
+    >
       <View className="flex-row items-center justify-between">
         {statsPeriods.map((item) => {
           const active = item.id === period;
@@ -23,12 +29,14 @@ export function StatsPeriodTabs({
             >
               <Text
                 selectable
-                className={active ? "text-[15px] font-bold text-[#d7e5d4]" : "text-[15px] font-semibold text-[#50545b]"}
+                className={active ? "text-[15px] font-bold" : "text-[15px] font-semibold"}
+                style={{ color: active ? theme.heading : theme.textSubtle }}
               >
                 {item.label}
               </Text>
               <View
-                className={active ? "h-1 w-[72px] rounded-full bg-[#b7cfbb]" : "h-1 w-[72px] bg-transparent"}
+                className="h-1 w-[72px] rounded-full"
+                style={{ backgroundColor: active ? theme.heading : "transparent" }}
               />
             </Pressable>
           );

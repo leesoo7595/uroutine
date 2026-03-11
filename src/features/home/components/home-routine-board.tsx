@@ -7,12 +7,17 @@ import {
   HomeModeKey,
   homeCategories,
 } from "@/features/home/model/home-dummy-data";
+import {
+  getHomeCategoryChipBackground,
+  useAppTheme,
+} from "@/shared/theme/app-theme";
 import { Pressable, ScrollView, Text, View } from "@/tw";
 
 export function HomeRoutineBoard() {
   const [selectedCategory, setSelectedCategory] = useState<HomeCategoryKey>("health");
   const [selectedMode, setSelectedMode] = useState<HomeModeKey>("basic");
   const { width } = useWindowDimensions();
+  const theme = useAppTheme();
 
   const category = homeCategories.find((item) => item.key === selectedCategory) ?? homeCategories[0];
   const rows = category.rowsByMode[selectedMode];
@@ -24,28 +29,45 @@ export function HomeRoutineBoard() {
   const rowHeight = rows.length > 4 ? 54 : 60;
 
   return (
-    <View className="mx-4 mt-3 rounded-t-[30px] bg-[#171b22] pb-5">
+    <View
+      className="mx-4 mt-3 rounded-t-[30px] pb-5"
+      style={{ backgroundColor: theme.surface, borderTopWidth: 1, borderColor: theme.border }}
+    >
       <View className="flex-row items-center px-4 pt-4">
-        <Image source="sf:line.3.horizontal" style={{ width: 20, height: 20, tintColor: "#bfd0c2" }} />
+        <Image source="sf:line.3.horizontal" style={{ width: 20, height: 20, tintColor: theme.heading }} />
         <View className="ml-4 flex-row gap-7">
           <Pressable onPress={() => setSelectedMode("basic")} className="items-center gap-1">
-            <Text className={selectedMode === "basic" ? "text-[16px] font-bold text-[#c8d7c7]" : "text-[16px] font-bold text-[#888d98]"}>
+            <Text
+              className="text-[16px] font-bold"
+              style={{ color: selectedMode === "basic" ? theme.heading : theme.textMuted }}
+            >
               기본 모드
             </Text>
-            <View className={selectedMode === "basic" ? "h-0.5 w-[64px] rounded-full bg-[#c8d7c7]" : "h-0.5 w-[64px] bg-transparent"} />
+            <View
+              className="h-0.5 w-[64px] rounded-full"
+              style={{ backgroundColor: selectedMode === "basic" ? theme.heading : "transparent" }}
+            />
           </Pressable>
           <Pressable onPress={() => setSelectedMode("todo")} className="items-center gap-1">
-            <Text className={selectedMode === "todo" ? "text-[16px] font-bold text-[#c8d7c7]" : "text-[16px] font-bold text-[#888d98]"}>
+            <Text
+              className="text-[16px] font-bold"
+              style={{ color: selectedMode === "todo" ? theme.heading : theme.textMuted }}
+            >
               투두
             </Text>
-            <View className={selectedMode === "todo" ? "h-0.5 w-[40px] rounded-full bg-[#c8d7c7]" : "h-0.5 w-[40px] bg-transparent"} />
+            <View
+              className="h-0.5 w-[40px] rounded-full"
+              style={{ backgroundColor: selectedMode === "todo" ? theme.heading : "transparent" }}
+            />
           </Pressable>
         </View>
       </View>
 
-      <View className="mt-3 flex-row items-center gap-2 px-4">
-        <View className="rounded-full bg-[#d7dbe0] px-4 py-2.5">
-          <Text className="text-[15px] font-bold text-[#1a1d22]">하루 ⌄</Text>
+      <View className="mt-3 flex-row items-center gap-2 px-4" style={{ paddingRight: 16 }}>
+        <View className="rounded-full px-4 py-2.5" style={{ backgroundColor: theme.darkCapsule }}>
+          <Text className="text-[15px] font-bold" style={{ color: theme.darkCapsuleText }}>
+            하루 ⌄
+          </Text>
         </View>
 
         <ScrollView
@@ -62,9 +84,23 @@ export function HomeRoutineBoard() {
                 key={item.key}
                 onPress={() => setSelectedCategory(item.key)}
                 className="rounded-full px-3.5 py-2.5"
-                style={{ backgroundColor: isSelected ? item.chipColor : "#0f1217" }}
+                style={{
+                  backgroundColor: getHomeCategoryChipBackground(theme, item.key, isSelected),
+                }}
               >
-                <Text className={isSelected ? "text-[12px] font-bold text-[#f7f9fb]" : "text-[12px] font-bold text-[#7e838c]"}>
+                <Text
+                  className="text-[12px] font-bold"
+                  style={{
+                    color:
+                      theme.name === "dark"
+                        ? isSelected
+                          ? "#f7f9fb"
+                          : "#7e838c"
+                        : isSelected
+                          ? theme.textMuted
+                          : theme.iconMuted,
+                  }}
+                >
                   {item.icon} {item.label}
                 </Text>
               </Pressable>
@@ -72,8 +108,14 @@ export function HomeRoutineBoard() {
           })}
         </ScrollView>
 
-        <View className="h-[44px] w-[44px] items-center justify-center rounded-[10px] border border-[#3a4048] bg-[#171b22]">
-          <Image source="sf:list.bullet.rectangle" style={{ width: 18, height: 18, tintColor: "#f5f5f7" }} />
+        <View
+          className="h-[44px] w-[44px] items-center justify-center rounded-[10px] border"
+          style={{ borderColor: theme.borderStrong, backgroundColor: theme.surface }}
+        >
+          <Image
+            source="sf:list.bullet.rectangle"
+            style={{ width: 18, height: 18, tintColor: theme.name === "dark" ? "#f5f5f7" : "#52575e" }}
+          />
         </View>
       </View>
 
@@ -87,12 +129,17 @@ export function HomeRoutineBoard() {
                 height: rowHeight,
               }}
             >
-              <Text className="text-[11px] text-[#98b69f]">{row.index}</Text>
+              <Text className="text-[11px]" style={{ color: theme.heading }}>
+                {row.index}
+              </Text>
             </View>
           ))}
         </View>
 
-        <View className="overflow-hidden rounded-l-[8px] border border-r-0 border-[#384048]" style={{ width: laneWidth }}>
+        <View
+          className="overflow-hidden rounded-l-[8px] border border-r-0"
+          style={{ width: laneWidth, borderColor: theme.borderStrong }}
+        >
           {rows.map((row, index) => (
             <View
               key={`${row.index}-lane`}
@@ -100,15 +147,23 @@ export function HomeRoutineBoard() {
               style={{
                 height: rowHeight,
                 borderBottomWidth: index === rows.length - 1 ? 0 : 1,
-                borderBottomColor: "#384048",
+                borderBottomColor: theme.borderStrong,
               }}
             >
-              <Text className="text-[12px] leading-[15px] text-[#eef0f4]">{row.lane || " "}</Text>
+              <Text
+                className="text-[12px] leading-[15px]"
+                style={{ color: theme.name === "dark" ? "#eef0f4" : "#4f5359" }}
+              >
+                {row.lane || " "}
+              </Text>
             </View>
           ))}
         </View>
 
-        <View className="overflow-hidden rounded-[8px] border-[2px] border-[#36d48b]" style={{ width: middleWidth }}>
+        <View
+          className="overflow-hidden rounded-[8px] border-[2px]"
+          style={{ width: middleWidth, borderColor: theme.accentSoft }}
+        >
           {rows.map((row, index) => (
             <View
               key={row.title}
@@ -116,22 +171,33 @@ export function HomeRoutineBoard() {
               style={{
                 height: rowHeight,
                 borderBottomWidth: index === rows.length - 1 ? 0 : 1,
-                borderBottomColor: "#384048",
+                borderBottomColor: theme.borderStrong,
               }}
             >
-              <Text className="flex-1 pr-2 text-[12px] font-medium leading-[16px] text-[#f5f6f8]">
+              <Text
+                className="flex-1 pr-2 text-[12px] font-medium leading-[16px]"
+                style={{ color: theme.name === "dark" ? "#f5f6f8" : "#31353a" }}
+              >
                 {row.icon} {row.title}
               </Text>
               {row.flameCount ? (
-                <View className="rounded-full bg-[#4d0d0b] px-2 py-1">
-                  <Text className="text-[11px] font-bold text-[#ff9d1d]">🔥 {row.flameCount}</Text>
+                <View
+                  className="rounded-full px-2 py-1"
+                  style={{ backgroundColor: theme.name === "dark" ? theme.flameBg : "#f6eae0" }}
+                >
+                  <Text className="text-[11px] font-bold" style={{ color: theme.flameText }}>
+                    🔥 {row.flameCount}
+                  </Text>
                 </View>
               ) : null}
             </View>
           ))}
         </View>
 
-        <View className="overflow-hidden rounded-r-[8px] border border-l-0 border-[#384048]" style={{ width: rightWidth }}>
+        <View
+          className="overflow-hidden rounded-r-[8px] border border-l-0"
+          style={{ width: rightWidth, borderColor: theme.borderStrong }}
+        >
           {rows.map((row, index) => (
             <View
               key={`${row.index}-right`}
@@ -139,12 +205,17 @@ export function HomeRoutineBoard() {
               style={{
                 height: rowHeight,
                 borderBottomWidth: index === rows.length - 1 ? 0 : 1,
-                borderBottomColor: "#384048",
+                borderBottomColor: theme.borderStrong,
               }}
             >
               <Text className="text-[18px]">{row.rightPrimary}</Text>
               {row.rightSecondary ? (
-                <Text className="text-[11px] text-[#e2e7ea]">{row.rightSecondary}</Text>
+                <Text
+                  className="text-[11px]"
+                  style={{ color: theme.name === "dark" ? "#e2e7ea" : "#4e5359" }}
+                >
+                  {row.rightSecondary}
+                </Text>
               ) : null}
             </View>
           ))}

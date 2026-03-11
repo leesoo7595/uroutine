@@ -4,13 +4,7 @@ import { useWindowDimensions } from "react-native";
 import { Text, View } from "@/tw";
 
 import { MonthlyGridCard, MonthlyPanelData } from "@/features/stats/model/stats-dummy-data";
-
-const toneMap: Record<MonthlyGridCard["tone"], string> = {
-  blue: "#90b3ed",
-  yellow: "#f3c75f",
-  red: "#d63a3e",
-  green: "#53c887",
-};
+import { getMonthlyToneMap, useAppTheme } from "@/shared/theme/app-theme";
 
 export function MonthlyStatsView({
   data,
@@ -26,6 +20,8 @@ export function MonthlyStatsView({
   canGoNext: boolean;
 }) {
   const { width } = useWindowDimensions();
+  const theme = useAppTheme();
+  const toneMap: Record<MonthlyGridCard["tone"], string> = getMonthlyToneMap(theme);
   const cardWidth = Math.floor((width - 40 - 10) / 2);
   const cellSize = Math.max(19, Math.floor((cardWidth - 28 - 6) / 7));
 
@@ -33,38 +29,49 @@ export function MonthlyStatsView({
     <View className="gap-3.5">
       <View className="flex-row items-center justify-center gap-8 px-1">
         <Pressable onPress={onPrev} disabled={!canGoPrev}>
-          <Text selectable className={canGoPrev ? "text-[14px] font-semibold text-[#d1d4da]" : "text-[14px] font-semibold text-[#4f555d]"}>
+          <Text
+            selectable
+            className="text-[14px] font-semibold"
+            style={{ color: canGoPrev ? theme.iconMuted : theme.surfaceMutedAlt }}
+          >
             ◀
           </Text>
         </Pressable>
-        <Text selectable className="text-[17px] font-bold text-[#f4f5f2]">
+        <Text selectable className="text-[17px] font-bold" style={{ color: theme.name === "dark" ? theme.text : "#35393f" }}>
           {data.dateLabel}
         </Text>
         <Pressable onPress={onNext} disabled={!canGoNext}>
-          <Text selectable className={canGoNext ? "text-[14px] font-semibold text-[#d1d4da]" : "text-[14px] font-semibold text-[#4f555d]"}>
+          <Text
+            selectable
+            className="text-[14px] font-semibold"
+            style={{ color: canGoNext ? theme.iconMuted : theme.surfaceMutedAlt }}
+          >
             ▶
           </Text>
         </Pressable>
       </View>
 
-      <View className="rounded-[22px] border border-[#2b3139] bg-[#171a20] px-4 py-4" style={{ borderCurve: "continuous" }}>
+      <View
+        className="rounded-[22px] border px-4 py-4"
+        style={{ borderCurve: "continuous", borderColor: theme.border, backgroundColor: theme.surface }}
+      >
         <View className="flex-row items-center justify-between">
-          <Text selectable className="text-[14px] font-bold text-[#f3f4ef]">
+          <Text selectable className="text-[14px] font-bold" style={{ color: theme.text }}>
             📊 목표 달성률
           </Text>
           <Text
             selectable
-            className="text-[16px] font-bold text-[#f3f4ef]"
-            style={{ fontVariant: ["tabular-nums"] }}
+            className="text-[16px] font-bold"
+            style={{ color: theme.text, fontVariant: ["tabular-nums"] }}
           >
             {data.progress}%
           </Text>
         </View>
 
-        <View className="mt-4 h-2.5 rounded-full bg-[#0d0f12]">
+        <View className="mt-4 h-2.5 rounded-full" style={{ backgroundColor: theme.progressTrack }}>
           <View
-            className="h-2.5 rounded-full bg-[#6a5805]"
-            style={{ width: `${data.progress}%` }}
+            className="h-2.5 rounded-full"
+            style={{ width: `${data.progress}%`, backgroundColor: theme.progressGold }}
           />
         </View>
       </View>
@@ -73,10 +80,15 @@ export function MonthlyStatsView({
         {data.cards.map((card) => (
           <View
             key={card.id}
-            className="rounded-[22px] border border-[#2b3139] bg-[#171a20] px-3 py-3.5"
-            style={{ borderCurve: "continuous", width: cardWidth }}
+            className="rounded-[22px] border px-3 py-3.5"
+            style={{
+              borderCurve: "continuous",
+              width: cardWidth,
+              borderColor: theme.border,
+              backgroundColor: theme.surface,
+            }}
           >
-            <Text selectable className="text-[12px] font-bold leading-[16px] text-[#f1f2ef]">
+            <Text selectable className="text-[12px] font-bold leading-[16px]" style={{ color: theme.text }}>
               {card.icon ? `${card.icon} ` : ""}
               {card.title}
             </Text>
@@ -92,13 +104,23 @@ export function MonthlyStatsView({
                         width: cellSize,
                         height: cellSize,
                         borderCurve: "continuous",
-                        backgroundColor: day.state === "done" ? toneMap[card.tone] : "#2a2e36",
+                        backgroundColor: day.state === "done" ? toneMap[card.tone] : theme.weeklyEmpty,
                       }}
                     >
                       <Text
                         selectable
-                        className={day.state === "done" ? "text-[9px] font-medium text-[#181d23]" : "text-[9px] font-medium text-[#161a1f]"}
-                        style={{ fontVariant: ["tabular-nums"] }}
+                        className="text-[9px] font-medium"
+                        style={{
+                          color:
+                            day.state === "done"
+                              ? theme.name === "dark"
+                                ? "#181d23"
+                                : "#f8f9fa"
+                              : theme.name === "dark"
+                                ? "#161a1f"
+                                : theme.textMuted,
+                          fontVariant: ["tabular-nums"],
+                        }}
                       >
                         {day.day}
                       </Text>
@@ -109,11 +131,19 @@ export function MonthlyStatsView({
             </View>
 
             <View className="mt-3 flex-row items-center justify-between px-1">
-              <Text selectable className="text-[11px] font-semibold text-[#d7d9df]">
+              <Text
+                selectable
+                className="text-[11px] font-semibold"
+                style={{ color: theme.name === "dark" ? "#d7d9df" : "#50545a" }}
+              >
                 ◔ {card.rate}
               </Text>
-              <View className="h-5 w-px bg-[#30343b]" />
-              <Text selectable className="text-[11px] font-semibold text-[#d7d9df]">
+              <View className="h-5 w-px" style={{ backgroundColor: theme.name === "dark" ? "#30343b" : theme.divider }} />
+              <Text
+                selectable
+                className="text-[11px] font-semibold"
+                style={{ color: theme.name === "dark" ? "#d7d9df" : "#50545a" }}
+              >
                 ✔ {card.count}
               </Text>
             </View>
@@ -123,17 +153,21 @@ export function MonthlyStatsView({
 
       <View className="mt-1 gap-2.5">
         <View
-          className="flex-row items-center justify-between rounded-full bg-[#2dd173] px-6 py-3.5"
-          style={{ borderCurve: "continuous" }}
+          className="flex-row items-center justify-between rounded-full px-6 py-3.5"
+          style={{ borderCurve: "continuous", backgroundColor: theme.name === "dark" ? "#2dd173" : "#63c97a" }}
         >
-          <Text selectable className="text-[15px] font-bold text-[#06110b]">
+          <Text selectable className="text-[15px] font-bold" style={{ color: theme.name === "dark" ? "#06110b" : "#f7f8fa" }}>
             내 습관 통계 확인하기
           </Text>
-          <Text selectable className="text-[22px] font-light text-[#06110b]">
+          <Text selectable className="text-[22px] font-light" style={{ color: theme.name === "dark" ? "#06110b" : "#f7f8fa" }}>
             ›
           </Text>
         </View>
-        <Text selectable className="text-center text-[12px] font-medium text-[#e1e2e6]">
+        <Text
+          selectable
+          className="text-center text-[12px] font-medium"
+          style={{ color: theme.name === "dark" ? "#e1e2e6" : "#4f5358" }}
+        >
           구독 후, 지난 달성 현황을 한 눈에 모아봐요
         </Text>
       </View>

@@ -4,6 +4,10 @@ import {
   StatsCategoryId,
   statsCategories,
 } from "@/features/stats/model/stats-dummy-data";
+import {
+  getStatsCategoryChipBackground,
+  useAppTheme,
+} from "@/shared/theme/app-theme";
 
 export function StatsCategoryChips({
   value,
@@ -12,6 +16,8 @@ export function StatsCategoryChips({
   value: StatsCategoryId;
   onChange: (value: StatsCategoryId) => void;
 }) {
+  const theme = useAppTheme();
+
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
       <View className="flex-row gap-2">
@@ -25,12 +31,22 @@ export function StatsCategoryChips({
               onPress={() => onChange(category.id)}
               style={{
                 borderCurve: "continuous",
-                backgroundColor: active ? category.activeColor : "#292d35",
+                backgroundColor: getStatsCategoryChipBackground(theme, category.id, active),
               }}
             >
               <Text
                 selectable
-                className={active ? "text-[12px] font-semibold text-[#f2f3ef]" : "text-[12px] font-semibold text-[#8d9198]"}
+                className="text-[12px] font-semibold"
+                style={{
+                  color:
+                    theme.name === "dark"
+                      ? active
+                        ? "#f2f3ef"
+                        : "#8d9198"
+                      : active
+                        ? theme.textMuted
+                        : theme.iconMuted,
+                }}
               >
                 {category.icon} {category.label}
               </Text>

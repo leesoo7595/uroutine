@@ -17,6 +17,7 @@ import {
   monthlyNavigationKeys,
   weeklyStatsByCategory,
 } from "@/features/stats/model/stats-dummy-data";
+import { useAppTheme } from "@/shared/theme/app-theme";
 import { BottomNavigation } from "@/shared/ui/bottom-navigation";
 
 export function StatsScreen() {
@@ -26,13 +27,14 @@ export function StatsScreen() {
   const insets = useSafeAreaInsets();
   const monthIndex = monthlyNavigationKeys.indexOf(selectedMonthKey);
   const selectedMonth = getMonthlyStatsPanel(selectedMonthKey);
+  const theme = useAppTheme();
 
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <View className="flex-1 bg-[#090b0d]">
-        <View className="bg-[#171a20] px-6 pb-4" style={{ paddingTop: insets.top + 10 }}>
-          <Text selectable className="text-[28px] font-bold text-[#cddbc9]">
+      <View className="flex-1" style={{ backgroundColor: theme.page }}>
+        <View className="px-6 pb-4" style={{ paddingTop: insets.top + 10, backgroundColor: theme.headerSurface }}>
+          <Text selectable className="text-[28px] font-bold" style={{ color: theme.heading }}>
             통계
           </Text>
         </View>
@@ -41,8 +43,10 @@ export function StatsScreen() {
 
         <ScrollView
           showsVerticalScrollIndicator={false}
-          className="flex-1 bg-[#090b0d]"
-          contentContainerClassName="bg-[#090b0d] px-5 pb-40 pt-7 gap-5"
+          className="flex-1"
+          style={{ backgroundColor: theme.page }}
+          contentContainerClassName="px-5 pb-40 pt-7 gap-5"
+          contentContainerStyle={{ backgroundColor: theme.page }}
         >
           {period === "monthly" ? (
             <>

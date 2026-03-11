@@ -5,7 +5,6 @@ export type StatsCategory = {
   id: StatsCategoryId;
   label: string;
   icon: string;
-  activeColor: string;
 };
 
 export type WeeklyMatrixRow = {
@@ -101,29 +100,26 @@ export const statsCategories: StatsCategory[] = [
     id: "health",
     label: "건강 챙기기",
     icon: "💪",
-    activeColor: "#6b5608",
   },
   {
     id: "regular",
     label: "규칙적인 삶",
     icon: "🌞",
-    activeColor: "#343b45",
   },
   {
     id: "growth",
     label: "꾸준한 성장",
     icon: "📚",
-    activeColor: "#123f90",
   },
 ];
 
 const weeklyRowsHealth: WeeklyMatrixRow[] = [
-  { id: "wake", label: "기상 시간 기록", icon: "🌞", color: "#8eb4ff", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
-  { id: "water", label: "공복에 물 한 잔", icon: "🥛", color: "#f3c658", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
-  { id: "weight", label: "몸무게 기록", icon: "💛", color: "#fa5353", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
-  { id: "apple", label: "아침 식사", icon: "🍎", color: "#4fe08f", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
-  { id: "reading", label: "10분 독서 + 쪽수 기록", icon: "📚", color: "#59bdf1", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
-  { id: "stretch", label: "하루 마무리 스트레칭", icon: "🧘", color: "#79d0df", values: ["empty", "done", "empty", "empty", "empty", "empty", "empty"] },
+  { id: "wake", label: "기상 시간 기록", icon: "🌞", color: "#94b2e5", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
+  { id: "water", label: "공복에 물 한 잔", icon: "🥛", color: "#efcd7c", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
+  { id: "weight", label: "몸무게 기록", icon: "💛", color: "#ef8686", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
+  { id: "apple", label: "아침 식사", icon: "🍎", color: "#6bd59a", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
+  { id: "reading", label: "10분 독서 + 쪽수 기록", icon: "📚", color: "#7cc6e8", values: ["empty", "done", "done", "empty", "empty", "empty", "empty"] },
+  { id: "stretch", label: "하루 마무리 스트레칭", icon: "🧘", color: "#79c7dc", values: ["empty", "done", "empty", "empty", "empty", "empty", "empty"] },
 ];
 
 const weeklyRowsGrowth: WeeklyMatrixRow[] = [

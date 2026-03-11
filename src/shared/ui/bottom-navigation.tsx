@@ -2,6 +2,7 @@ import { usePathname, useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useAppTheme } from "@/shared/theme/app-theme";
 import { Pressable, Text, View } from "@/tw";
 
 const items = [
@@ -17,11 +18,12 @@ export function BottomNavigation() {
   const router = useRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
+  const theme = useAppTheme();
 
   return (
     <View
-      className="absolute inset-x-0 bottom-0 border-t border-[#2a2f38] bg-[#151920]"
-      style={{ paddingBottom: Math.max(insets.bottom, 10) }}
+      className="absolute inset-x-0 bottom-0 border-t"
+      style={{ paddingBottom: Math.max(insets.bottom, 10), borderColor: theme.border, backgroundColor: theme.bottomBar }}
     >
       <View className="flex-row items-start justify-between px-2.5 pt-2">
         {items.map((item) => {
@@ -35,11 +37,12 @@ export function BottomNavigation() {
           if (item.key === "membership") {
             return (
               <View key={item.key} className="w-[54px] items-center gap-1">
-                <View className="rounded-[10px] bg-[#2de0c5] px-2.5 py-1">
-                  <Text className="text-[13px] font-black text-[#0c1b25]">PRO</Text>
+                <View className="rounded-[10px] px-2.5 py-1" style={{ backgroundColor: theme.membership }}>
+                  <Text className="text-[13px] font-black text-[#f7f8fa]">PRO</Text>
                 </View>
                 <Text
-                  className={isActive ? "text-[12px] font-semibold text-[#1dd87a]" : "text-[12px] font-semibold text-[#80858f]"}
+                  className="text-[12px] font-semibold"
+                  style={{ color: isActive ? theme.accent : theme.bottomIcon }}
                 >
                   멤버십
                 </Text>
@@ -63,7 +66,7 @@ export function BottomNavigation() {
                   style={{
                     width: 22,
                     height: 22,
-                    tintColor: isActive ? "#1dd87a" : "#8a9099",
+                    tintColor: isActive ? theme.accent : theme.bottomIcon,
                   }}
                 />
                 {item.key === "stats" && pathname === "/" ? (
@@ -71,7 +74,8 @@ export function BottomNavigation() {
                 ) : null}
               </View>
               <Text
-                className={isActive ? "text-[12px] font-semibold text-[#1dd87a]" : "text-[12px] font-semibold text-[#80858f]"}
+                className="text-[12px] font-semibold"
+                style={{ color: isActive ? theme.accent : theme.bottomIcon }}
               >
                 {item.label}
               </Text>
