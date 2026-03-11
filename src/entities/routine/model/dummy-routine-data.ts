@@ -1,0 +1,165 @@
+import {
+  DashboardMetric,
+  HeatmapCell,
+  RoutineItem,
+  RoutineScore,
+  WeeklyCompletion,
+  WeeklyStamp,
+} from "@/entities/routine/model/types";
+
+export const dashboardMetrics: DashboardMetric[] = [
+  {
+    label: "오늘 완료",
+    value: "5 / 7",
+    caption: "아침 루틴이 가장 안정적이에요",
+  },
+  {
+    label: "연속 성공",
+    value: "19일",
+    caption: "이번 주 최고 기록 갱신 중",
+  },
+  {
+    label: "집중 시간",
+    value: "2시간 40분",
+    caption: "영어와 독서 루틴 중심",
+  },
+];
+
+export const todayRoutines: RoutineItem[] = [
+  {
+    id: "water",
+    time: "07:00",
+    title: "물 한 잔 마시기",
+    description: "기상 직후 300ml, 몸 깨우기",
+    category: "아침 시작",
+    status: "done",
+    tone: "olive",
+    icon: "💧",
+  },
+  {
+    id: "stretching",
+    time: "07:20",
+    title: "10분 스트레칭",
+    description: "목, 어깨, 허리 루틴 순서대로",
+    category: "몸 풀기",
+    status: "done",
+    tone: "mint",
+    icon: "🧘",
+  },
+  {
+    id: "english",
+    time: "08:10",
+    title: "영어 20분",
+    description: "쉐도잉과 표현 정리 진행 중",
+    category: "집중 루틴",
+    status: "current",
+    tone: "peach",
+    icon: "📚",
+  },
+  {
+    id: "walk",
+    time: "12:30",
+    title: "점심 산책",
+    description: "식사 후 15분 걷기",
+    category: "리프레시",
+    status: "upcoming",
+    tone: "gold",
+    icon: "🚶",
+  },
+  {
+    id: "review",
+    time: "22:30",
+    title: "하루 회고 쓰기",
+    description: "잘한 점 3개, 내일 1개 적기",
+    category: "정리",
+    status: "upcoming",
+    tone: "plum",
+    icon: "🌙",
+  },
+];
+
+export const weeklyStamps: WeeklyStamp[] = [
+  { label: "월", tone: "great", completionRate: 95 },
+  { label: "화", tone: "great", completionRate: 88 },
+  { label: "수", tone: "steady", completionRate: 74 },
+  { label: "목", tone: "great", completionRate: 91 },
+  { label: "금", tone: "steady", completionRate: 79 },
+  { label: "토", tone: "caution", completionRate: 52 },
+  { label: "일", tone: "steady", completionRate: 68 },
+];
+
+export const weeklyCompletion: WeeklyCompletion[] = [
+  { label: "월", value: 92 },
+  { label: "화", value: 88 },
+  { label: "수", value: 74 },
+  { label: "목", value: 96 },
+  { label: "금", value: 83 },
+  { label: "토", value: 59 },
+  { label: "일", value: 71 },
+];
+
+export const routineScores: RoutineScore[] = [
+  {
+    id: "score-water",
+    name: "물 한 잔",
+    icon: "💧",
+    completionRate: 97,
+    streak: 24,
+    tone: "olive",
+  },
+  {
+    id: "score-stretching",
+    name: "스트레칭",
+    icon: "🧘",
+    completionRate: 89,
+    streak: 14,
+    tone: "mint",
+  },
+  {
+    id: "score-english",
+    name: "영어 20분",
+    icon: "📚",
+    completionRate: 84,
+    streak: 12,
+    tone: "peach",
+  },
+  {
+    id: "score-review",
+    name: "하루 회고",
+    icon: "🌙",
+    completionRate: 73,
+    streak: 7,
+    tone: "plum",
+  },
+];
+
+export const monthlyHeatmap: HeatmapCell[] = [
+  { id: "d1", label: "1", intensity: 1 },
+  { id: "d2", label: "2", intensity: 2 },
+  { id: "d3", label: "3", intensity: 2 },
+  { id: "d4", label: "4", intensity: 3 },
+  { id: "d5", label: "5", intensity: 3 },
+  { id: "d6", label: "6", intensity: 2 },
+  { id: "d7", label: "7", intensity: 1 },
+  { id: "d8", label: "8", intensity: 2 },
+  { id: "d9", label: "9", intensity: 3 },
+  { id: "d10", label: "10", intensity: 3 },
+  { id: "d11", label: "11", intensity: 2 },
+  { id: "d12", label: "12", intensity: 3 },
+  { id: "d13", label: "13", intensity: 2 },
+  { id: "d14", label: "14", intensity: 1 },
+  { id: "d15", label: "15", intensity: 2 },
+  { id: "d16", label: "16", intensity: 3 },
+  { id: "d17", label: "17", intensity: 3 },
+  { id: "d18", label: "18", intensity: 2 },
+  { id: "d19", label: "19", intensity: 1 },
+  { id: "d20", label: "20", intensity: 2 },
+  { id: "d21", label: "21", intensity: 3 },
+  { id: "d22", label: "22", intensity: 2 },
+  { id: "d23", label: "23", intensity: 3 },
+  { id: "d24", label: "24", intensity: 3 },
+  { id: "d25", label: "25", intensity: 2 },
+  { id: "d26", label: "26", intensity: 1 },
+  { id: "d27", label: "27", intensity: 2 },
+  { id: "d28", label: "28", intensity: 3 },
+];
