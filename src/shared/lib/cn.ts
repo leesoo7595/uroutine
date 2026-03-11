@@ -1,3 +1,3 @@
-export function cn(...values: Array<string | undefined | false | null>) {
+export function cn(...values: (string | undefined | false | null)[]) {
   return values.filter(Boolean).join(" ");
 }

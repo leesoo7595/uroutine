@@ -1,7 +1,6 @@
-import { Pressable } from "@/tw";
 import { useWindowDimensions } from "react-native";
 
-import { Text, View } from "@/tw";
+import { Pressable, Text, View } from "@/tw";
 
 import { MonthlyGridCard, MonthlyPanelData } from "@/features/stats/model/stats-dummy-data";
 import { getMonthlyToneMap, useAppTheme } from "@/shared/theme/app-theme";

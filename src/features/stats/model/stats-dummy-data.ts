@@ -12,7 +12,7 @@ export type WeeklyMatrixRow = {
   label: string;
   icon: string;
   color: string;
-  values: Array<"done" | "empty">;
+  values: ("done" | "empty")[];
 };
 
 export type WeeklyStatsPanelData = {
@@ -41,12 +41,12 @@ export type GreenballWeek = {
 export type GreenballPanelData = {
   title: string;
   dateLabel: string;
-  stats: Array<{
+  stats: {
     label: string;
     value: string;
     unit: string;
     icon: string;
-  }>;
+  }[];
   weeks: GreenballWeek[];
   progress: number;
 };
@@ -56,7 +56,7 @@ export type MonthlyGridCard = {
   title: string;
   icon: string;
   tone: "blue" | "yellow" | "red" | "green";
-  weeks: Array<Array<{ day: number; state: "done" | "muted" }>>;
+  weeks: { day: number; state: "done" | "muted" }[][];
   rate: string;
   count: string;
 };
@@ -86,10 +86,10 @@ function getDaysInMonth(monthKey: string) {
 
 export const monthlyNavigationKeys = Array.from({ length: 12 }, (_, index) => `2026-${String(index + 1).padStart(2, "0")}`);
 
-export const statsPeriods: Array<{
+export const statsPeriods: {
   id: StatsPeriod;
   label: string;
-}> = [
+}[] = [
   { id: "monthly", label: "월간" },
   { id: "weekly", label: "주간" },
   { id: "greenball", label: "초록불" },
@@ -229,9 +229,9 @@ function buildMonthlyDays(totalDays: number, doneDays: number[]) {
   const days = Array.from({ length: totalDays }, (_, index) => ({
     day: index + 1,
     state: doneDays.includes(index + 1) ? "done" : "muted",
-  })) as Array<{ day: number; state: "done" | "muted" }>;
+  })) as { day: number; state: "done" | "muted" }[];
 
-  const weeks: Array<Array<{ day: number; state: "done" | "muted" }>> = [];
+  const weeks: { day: number; state: "done" | "muted" }[][] = [];
 
   for (let i = 0; i < days.length; i += 7) {
     weeks.push(days.slice(i, i + 7));

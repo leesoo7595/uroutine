@@ -3,8 +3,7 @@ import { useWindowDimensions } from "react-native";
 
 import { useSelectedDate } from "@/shared/lib/selected-date-context";
 import { useAppTheme } from "@/shared/theme/app-theme";
-import { Text, View } from "@/tw";
-import { Pressable } from "@/tw";
+import { Pressable, Text, View } from "@/tw";
 
 import { GreenballPanelData } from "@/features/stats/model/stats-dummy-data";
 
